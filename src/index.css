@@ -1,0 +1,161 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+  --font-display: 'Outfit', 'Plus Jakarta Sans', system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  body {
+    overscroll-behavior-y: none;
+  }
+}
+
+/* Real J.A.R.V.I.S. Hologram Core Animations (compositor-only transform/opacity) */
+@keyframes holoSpinCw {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes holoSpinCcw {
+  from {
+    transform: rotate(360deg);
+  }
+  to {
+    transform: rotate(0deg);
+  }
+}
+
+@keyframes holoOrbitTiltA {
+  0% {
+    transform: rotateX(70deg) rotateY(-18deg) rotateZ(0deg);
+  }
+  100% {
+    transform: rotateX(70deg) rotateY(-18deg) rotateZ(360deg);
+  }
+}
+
+@keyframes holoOrbitTiltB {
+  0% {
+    transform: rotateX(68deg) rotateY(22deg) rotateZ(360deg);
+  }
+  100% {
+    transform: rotateX(68deg) rotateY(22deg) rotateZ(0deg);
+  }
+}
+
+@keyframes holoBreathe {
+  0%,
+  100% {
+    opacity: 0.58;
+    transform: scale(0.97);
+  }
+  50% {
+    opacity: 0.96;
+    transform: scale(1.03);
+  }
+}
+
+@keyframes holoBeamPulse {
+  0%,
+  100% {
+    opacity: 0.42;
+    transform: scaleX(0.96);
+  }
+  50% {
+    opacity: 0.78;
+    transform: scaleX(1.04);
+  }
+}
+
+@keyframes jarvisVisionScan {
+  0% {
+    transform: translateY(-48%);
+    opacity: 0;
+  }
+  15% {
+    opacity: 0.85;
+  }
+  85% {
+    opacity: 0.85;
+  }
+  100% {
+    transform: translateY(48%);
+    opacity: 0;
+  }
+}
+
+.holo-spin-slow {
+  animation: holoSpinCw 26s linear infinite;
+}
+
+.holo-spin-reverse {
+  animation: holoSpinCcw 18s linear infinite;
+}
+
+.holo-spin-fast {
+  animation: holoSpinCw 6s linear infinite;
+}
+
+.holo-spin-reverse-fast {
+  animation: holoSpinCcw 4.5s linear infinite;
+}
+
+.holo-orbit-a {
+  animation: holoOrbitTiltA 14s linear infinite;
+}
+
+.holo-orbit-b {
+  animation: holoOrbitTiltB 19s linear infinite;
+}
+
+.holo-orbit-fast {
+  animation: holoOrbitTiltA 5s linear infinite;
+}
+
+.holo-breathe {
+  animation: holoBreathe 3.2s ease-in-out infinite;
+}
+
+.holo-beam {
+  animation: holoBeamPulse 3.6s ease-in-out infinite;
+}
+
+.jarvis-vision-scan {
+  animation: jarvisVisionScan 2.8s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .holo-spin-slow,
+  .holo-spin-reverse,
+  .holo-spin-fast,
+  .holo-spin-reverse-fast,
+  .holo-orbit-a,
+  .holo-orbit-b,
+  .holo-orbit-fast,
+  .holo-breathe,
+  .holo-beam,
+  .jarvis-vision-scan {
+    animation: none !important;
+  }
+}
+
+/* Safe area padding for iOS/Android PWA notched screens */
+.pb-safe {
+  padding-bottom: max(0.75rem, env(safe-area-inset-bottom));
+}
+
+.pt-safe {
+  padding-top: max(0.5rem, env(safe-area-inset-top));
+}

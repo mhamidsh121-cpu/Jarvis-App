@@ -1,0 +1,11 @@
+{
+  "name": "Remix Remix Remix Nida — Personal AI Phone Assistant",
+  "description": "Voice-controlled personal AI assistant in Urdu, Roman Urdu, and English for flashlight control, phone calls, WhatsApp messaging, hands-free pocket mode, and daily automations.",
+  "requestFramePermissions": [
+    "microphone",
+    "camera"
+  ],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

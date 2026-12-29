@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  J.A.R.V.I.S. Accessibility Service Configuration
+  Drop into: android/app/src/main/res/xml/jarvis_accessibility_service_config.xml
+
+  Minimal required capabilities only:
+  - Reads visible UI hierarchy to identify buttons, text fields, and active app windows.
+  - Performs user-initiated clicks, text input, scrolling, and global navigation actions.
+  - NEVER used to bypass lockscreens, biometrics, OTP screens, or financial confirmations.
+-->
+<accessibility-service xmlns:android="http://schemas.android.com/apk/res/android"
+    android:accessibilityEventTypes="typeWindowStateChanged|typeWindowContentChanged|typeViewFocused|typeViewTextChanged"
+    android:accessibilityFeedbackType="feedbackSpoken"
+    android:accessibilityFlags="flagDefault|flagRetrieveInteractiveWindows|flagReportViewIds|flagIncludeNotImportantViews"
+    android:canPerformGestures="true"
+    android:canRetrieveWindowContent="true"
+    android:description="@string/jarvis_accessibility_description"
+    android:notificationTimeout="120"
+    android:settingsActivity=".MainActivity" />
